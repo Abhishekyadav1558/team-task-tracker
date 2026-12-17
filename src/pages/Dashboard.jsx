@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { dataService } from '../services/dataService';
+import { initialTasks } from './Tasks';
 
 function Dashboard() {
   const [tasks, setTasks] = useState([]);
@@ -17,7 +18,7 @@ useEffect(() => {
     setError('');
 
     try {
-      const savedTasks = await dataService.getData('tasks', []);
+      const savedTasks = await dataService.getData('tasks', initialTasks);
       setTasks(Array.isArray(savedTasks) ? savedTasks : []);
     } catch (error) {
       console.error('Error loading tasks:', error);

@@ -4,7 +4,7 @@ import { dataService } from '../services/dataService';
 import { initialUsers } from '../data/users';
 
 
-const initialTasks = [
+export const initialTasks = [
   {
     id: 1,
     title: 'Create Login Page',
